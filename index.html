@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter Pro — Interactive Multi-Tally Productivity App</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title-wrap">
+        <h1>🔢 Counter Pro</h1>
+        <p class="subtitle">Multi-Tally Productivity &amp; Goal Tracker</p>
+      </div>
+      <button class="icon-btn" id="soundToggle" title="Toggle Sound">
+        <i class="bi bi-volume-up-fill"></i>
+      </button>
+    </header>
+
+    <!-- Multi-Counter Tabs -->
+    <div class="counter-tabs-bar">
+      <div class="tabs-list" id="tabsList">
+        <!-- Rendered dynamically -->
+      </div>
+      <button class="add-tab-btn" id="addCounterBtn" title="Add New Counter">
+        <i class="bi bi-plus-lg"></i>
+      </button>
+    </div>
+
+    <!-- Active Counter Display Card -->
+    <div class="main-card">
+      <div class="counter-header-row">
+        <input type="text" class="counter-title-input" id="counterTitle" value="General Tally" title="Click to rename counter">
+        <button class="delete-btn" id="deleteCounterBtn" title="Delete this counter">
+          <i class="bi bi-trash3"></i>
+        </button>
+      </div>
+
+      <!-- Circular Goal Progress & Number -->
+      <div class="progress-circle-wrap">
+        <svg class="progress-ring" width="220" height="220">
+          <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="transparent" r="95" cx="110" cy="110" />
+          <circle class="progress-ring-fill" id="progressFill" stroke="url(#gradient)" stroke-width="12" stroke-dasharray="596.9" stroke-dashoffset="596.9" stroke-linecap="round" fill="transparent" r="95" cx="110" cy="110" />
+          <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#818cf8" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="counter-inner-content">
+          <div class="counter-val" id="countDisplay">0</div>
+          <div class="goal-label" id="goalDisplay">Goal: <span>100</span></div>
+        </div>
+      </div>
+
+      <!-- Step Controls -->
+      <div class="step-bar">
+        <span class="step-label">Step:</span>
+        <button class="step-btn active" data-step="1">1</button>
+        <button class="step-btn" data-step="5">5</button>
+        <button class="step-btn" data-step="10">10</button>
+        <button class="step-btn" data-step="50">50</button>
+        <button class="step-btn" data-step="100">100</button>
+      </div>
+
+      <!-- Main Action Buttons -->
+      <div class="action-grid">
+        <button class="btn btn-action btn-dec" id="decBtn" title="Decrement">
+          <i class="bi bi-dash-lg"></i>
+        </button>
+        <button class="btn btn-action btn-reset" id="resetBtn" title="Reset Counter">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </button>
+        <button class="btn btn-action btn-inc" id="incBtn" title="Increment">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </div>
+
+      <!-- Goal Target Input -->
+      <div class="goal-control-row">
+        <label><i class="bi bi-bullseye"></i> Target Goal:</label>
+        <input type="number" id="goalInput" value="100" min="1" max="100000">
+      </div>
+    </div>
+
+    <!-- History & Export Section -->
+    <div class="history-card">
+      <div class="history-header">
+        <h3><i class="bi bi-clock-history"></i> Activity Log</h3>
+        <div class="history-actions">
+          <button class="small-btn" id="exportCsvBtn"><i class="bi bi-download"></i> Export CSV</button>
+          <button class="small-btn" id="clearLogBtn"><i class="bi bi-trash"></i> Clear</button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Shortcuts Footer -->
+    <footer class="footer">
+      <p>⌨️ <strong>Hotkeys:</strong> [Space / ↑] +Step &bull; [↓] -Step &bull; [R] Reset</p>
+      <p class="credit">Developed with ❤️ by <strong>Hemant Nandane</strong></p>
+    </footer>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
